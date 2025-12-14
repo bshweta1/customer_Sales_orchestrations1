@@ -1,58 +1,129 @@
+# Customer Sales Analytics – End-to-End Data Engineering Project
 
-🛍️ Customer Sales Analytics Pipeline:-
+## 🚀 Project Overview
 
-A modular, production-grade data pipeline for ingesting, transforming, and analyzing customer sales data using Python and Apache Airflow. 
-This project demonstrates real-world ETL/ELT workflows with dimensional modeling, fact aggregation, data validation, and orchestration.
-That's a great idea! A well-structured README.md file is crucial for a professional GitHub repository.
+This project demonstrates a **production-style, end-to-end data engineering pipeline** for customer sales analytics using **Apache Spark, Delta Lake, AWS S3, and Apache Airflow**.
 
-🚀 Key Features
-Modular ETL Design: Separate stages for Ingestion, Validation, and Transformation.
+The pipeline ingests raw JSON data, performs validation, builds **Slowly Changing Dimensions (SCD Type 2)**, and generates **analytics-ready fact tables**. Orchestration is handled via **Airflow DAGs** with clear stage separation and dependency management.
 
-Airflow Orchestration: Managed through a central DAG definition.
+This project is designed to mirror **real-world data warehouse architectures** used in modern cloud data platforms.
 
-Dimensional Modeling: Implementation of Star Schema with dedicated Dimension and Fact tables.
+---
 
-Data Quality Gates: Includes a dedicated step for data validation to ensure high data integrity.
+## 🏗️ Architecture Overview
 
-project structure:-
-customer-sales-analytics/
-├── Dimensions/
-│   ├── AirflowDAG_ETL.py
-│   ├── Dim_Customers.py
-│   ├── Dim_orderItems.py
-│   ├── Dim_Orders.py
-│   ├── Dim_Products.py
-│   ├── Dim_Stores.py
-│   └── load_dim.py
-├── Facts/
-│   ├── fact_customerSales.py
-│   ├── fact_dailySalesSummary.py
-│   └── fact_sales.py
-├── ingestion/
-│   ├── ingest_customers.py
-│   ├── ingest_orderitems.py
-│   ├── ingest_Orders.py
-│   ├── ingest_products.py
-│   ├── ingest_stores.py
-│   └── ingestion_job.py
-├── validate_data/
-│   └── validata_data.py
-├── env_setup.py
-├── dimread.py
-├── readfile.py
-├── run_airflow_dag.ps1
-├── test.py
-└── customersalesanalytics.iml
+**Flow:**
 
-📝 ETL Pipeline Overview:-
-The pipeline executes tasks in the following sequence, managed by the Airflow DAG:
+```
+S3 Raw Data
+   ↓
+Spark Ingestion Jobs
+   ↓
+Staging (Parquet)
+   ↓
+Data Validation
+   ↓
+Delta Lake Dimensions (SCD2)
+   ↓
+Delta Lake Fact Tables
+   ↓
+Analytics / BI Ready Data
+```
 
-Ingestion: Raw data is extracted from sources and loaded into a staging area.
+**Core Layers**
 
-Validation: Data Quality (DQ) checks are performed on the staged data (e.g., null checks, uniqueness, format validation).
+* **Raw Layer** – JSON files stored in S3
+* **Staging Layer** – Cleaned & standardized parquet data
+* **Dimension Layer** – Delta tables with SCD Type 2
+* **Fact Layer** – Aggregated analytical fact tables
 
-Dimension Load: Descriptive data is transformed and loaded into the Dimension tables (Dim_Customers, Dim_Products).
+---
 
-Fact Load: Transactional data is transformed, joined with Dimension surrogate keys, and loaded into the Fact tables (fact_sales).
+## ⚙️ Technology Stack
 
-Summary Generation: Aggregate fact tables are generated (e.g., fact_dailySalesSummary.py).
+* **Apache Spark (PySpark)** – Distributed data processing
+* **Delta Lake** – ACID transactions & SCD2 handling
+* **Apache Airflow** – Workflow orchestration
+* **AWS S3** – Data lake storage
+* **Python** – ETL logic
+
+---
+
+## 🔁 Orchestration with Airflow
+
+The pipeline is orchestrated using **Apache Airflow** with logical task grouping:
+
+* **RAW** – Ingest customer, orders, order items, stores, and products
+* **STAGE** – Data validation & quality checks
+* **DIM** – Build dimension tables with SCD Type 2
+* **FACT** – Generate analytical fact tables
+
+Each Spark job is submitted independently, ensuring:
+
+* Fault isolation
+* Retry capability
+* Clear observability
+
+---
+
+## 📦 Data Modeling
+
+### Dimension Tables
+
+* `dim_customers`
+* `dim_orders`
+* `dim_products`
+* `dim_stores`
+* `dim_order_items` (SCD Type 2)
+
+**SCD2 Columns:**
+
+* `effective_from`
+* `effective_to`
+* `is_active`
+
+### Fact Tables
+
+* `fact_sales` – Sales metrics by product & store
+* `fact_customer_sales` – Customer-level aggregation
+* `fact_daily_sales_summary` – Daily sales KPIs
+
+---
+
+## 🧠 Key Engineering Concepts Implemented
+
+* Slowly Changing Dimensions (Type 2)
+* Idempotent Spark jobs
+* Modular ETL design
+* Data validation before transformation
+* Delta Lake merge operations
+* Scalable orchestration with Airflow TaskGroups
+
+---
+
+## 🧪 Validation & Quality Checks
+
+* Schema validation on staging data
+* Duplicate handling before dimensional loads
+* Row count & sample verification after ETL
+
+---
+
+## 📈 Example Metrics Generated
+
+* Total sales amount
+* Total quantity sold
+* Number of orders
+* Customer-level revenue
+* Daily sales trends
+
+---
+
+## 🔮 Future Enhancements
+
+* Incremental / CDC-based loading
+* Great Expectations for data quality
+* BI integration (Power BI / Tableau)
+* Partitioned Delta tables
+* Monitoring & alerting via Airflow
+
