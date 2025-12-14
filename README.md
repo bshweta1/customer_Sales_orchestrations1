@@ -32,7 +32,7 @@ Analytics / BI Ready Data
 
 **Core Layers**
 
-* **Raw Layer** – JSON files stored in S3
+* **Raw Layer** – JSON,TEXT,PARQUET files stored in S3
 * **Staging Layer** – Cleaned & standardized parquet data
 * **Dimension Layer** – Delta tables with SCD Type 2
 * **Fact Layer** – Aggregated analytical fact tables
