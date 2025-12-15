@@ -1,2 +1,73 @@
-# Ignore environment files
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# -------------------------
+# Environment & Config Files
+# -------------------------
 .env
+.env.*
+*.env
+airflow.cfg
+env-setup.py
+
+# -------------------------
+# Docker
+# -------------------------
+docker-compose.yaml
+Dockerfile
+.dockerignore
+
+# -------------------------
+# Airflow
+# -------------------------
+logs/
+dags/__pycache__/
+airflow.db
+unittests.cfg
+
+# -------------------------
+# OS / IDE Specific
+# -------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# IntelliJ / JetBrains
+.idea/
+*.iml
+
+# VSCode
+.vscode/
+
+# -------------------------
+# Data / Large Files
+# -------------------------
+*.zip
+*.tar
+*.gz
+*.parquet
+*.csv
+*.db
+*.sqlite
